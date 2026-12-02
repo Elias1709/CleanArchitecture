@@ -1,4 +1,4 @@
-﻿using CleanArchitectureUserApi.Application.Features.Users.Commands.CreateUser;
+﻿//using CleanArchitectureUserApi.Application.Features.Users.Commands.CreateUser;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using CleanArchitectureUserApi.Application.Features.Users.Queries.GetUserById;
@@ -6,10 +6,13 @@ using CleanArchitectureUserApi.Application.Features.Users.Queries.GetAllUsers;
 using CleanArchitectureUserApi.Application.Features.Users.Commands.UpdateUser;
 using CleanArchitectureUserApi.Application.Features.Users.Commands.DeleteUser;
 using CleanArchitectureUserApi.Application.Features.Users.Queries.GetPagedUsers;
+using Microsoft.AspNetCore.Authorization;
 using Azure;
+using CleanArchitectureUserApi.Application.Common.Constants;
 
 namespace CleanArchitectureUserApi.Controllers;
-
+//[Authorize]
+[Authorize(Roles = Roles.IngAdmin)]
 [ApiController]
 [Route("api/[controller]")]
 public class UsersController : ControllerBase
@@ -20,14 +23,13 @@ public class UsersController : ControllerBase
         _mediator = mediator;
     }
 
-    [HttpPost]
-    public async Task<IActionResult> Create(
-        [FromBody] CreateUserCommand command)
-    {
-        var userId = await _mediator.Send(command);
+    //[HttpPost]
+    //public async Task<IActionResult> Create([FromBody] CreateUserCommand command)
+    //{
+    //    var userId = await _mediator.Send(command);
 
-        return Ok(userId);
-    }
+    //    return Ok(userId);
+    //}
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)

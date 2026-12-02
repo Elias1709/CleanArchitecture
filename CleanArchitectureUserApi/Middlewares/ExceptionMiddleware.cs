@@ -50,6 +50,8 @@ namespace CleanArchitectureUserApi.Middlewares
                         JsonSerializer.Serialize(new
                         {
                             Error = "Ha ocurrido un error interno."
+                            //Error = exception.Message,
+                            //Detail = exception.InnerException?.Message
                         }));
                     break;
             }

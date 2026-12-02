@@ -11,6 +11,9 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Configurations
             builder.ToTable("Users");
 
             builder.HasKey(x => x.Id);
+            
+            builder.Property(x => x.IdentityUserId)
+                .IsRequired();
 
             builder.Property(x => x.Nombres)
                 .IsRequired()

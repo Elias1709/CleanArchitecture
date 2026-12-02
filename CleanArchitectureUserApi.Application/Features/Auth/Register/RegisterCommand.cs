@@ -1,14 +1,9 @@
 ﻿using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace CleanArchitectureUserApi.Application.Features.Users.Commands.CreateUser
+namespace CleanArchitectureUserApi.Application.Features.Auth.Register
 {
-    public class CreateUserCommand : IRequest<ApiResponse<Guid>>
+    public class RegisterCommand : IRequest<ApiResponse<Guid>>
     {
         public string Nombres { get; set; } = string.Empty;
 
@@ -19,5 +14,9 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Commands.CreateUse
         public string Email { get; set; } = string.Empty;
 
         public string Direccion { get; set; } = string.Empty;
+
+        public string Password { get; set; } = string.Empty;
+
+        public string ConfirmPassword { get; set; } = string.Empty;
     }
 }
