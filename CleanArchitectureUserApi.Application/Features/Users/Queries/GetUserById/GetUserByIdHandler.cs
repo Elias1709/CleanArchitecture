@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Persistence;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using CleanArchitectureUserApi.Application.DTOs;
 using CleanArchitectureUserApi.Application.Mappings;
@@ -19,16 +20,10 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Queries.GetUserByI
 
             if (user is null)
             {
-                return new ApiResponse<UserDto>(
-                    false,
-                    "Usuario no encontrado",
-                    null);
+                return new ApiResponse<UserDto>(false, Messages.ResourceNotFound, null);
             }
 
-            return new ApiResponse<UserDto>(
-                true,
-                "Usuario obtenido correctamente",
-                user.ToDto());
+            return new ApiResponse<UserDto>(true, Messages.ResourceFound, user.ToDto());
         }
     }
 }

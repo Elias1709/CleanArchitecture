@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Identity;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
 
@@ -16,7 +17,7 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.GetUserRoles
         {
             var roles = await _identityService.GetUserRolesAsync(request.Email);
 
-            return new ApiResponse<List<string>>(true, "Roles obtenidos correctamente.", roles);
+            return new ApiResponse<List<string>>(true, Messages.ResourceFound, roles);
         }
     }
 }

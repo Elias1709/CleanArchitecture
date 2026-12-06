@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Identity;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
 
@@ -17,10 +18,10 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.RemoveRole
 
             if (!removed)
             {
-                return new ApiResponse<bool>(false, "No fue posible eliminar el rol.", false);
+                return new ApiResponse<bool>(false, Messages.RoleNoRemoved, false);
             }
 
-            return new ApiResponse<bool>(true, "Rol eliminado correctamente.", true);
+            return new ApiResponse<bool>(true, Messages.RoleRemoved, true);
         }
     }
 }

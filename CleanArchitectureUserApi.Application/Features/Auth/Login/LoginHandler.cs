@@ -3,6 +3,7 @@ using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
 using CleanArchitectureUserApi.Application.Abstractions.Security;
 using CleanArchitectureUserApi.Application.DTOs;
+using CleanArchitectureUserApi.Application.Common.Constants;
 
 namespace CleanArchitectureUserApi.Application.Features.Auth.Login
 {
@@ -21,7 +22,7 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.Login
 
             if (!loginSucceeded)
             {
-                return new ApiResponse<LoginResponseDto>(false, "Credenciales inválidas.", null);
+                return new ApiResponse<LoginResponseDto>(false, Messages.InvalidCredentials, null);
             }
 
             var userId = await _identityService.GetUserIdByEmailAsync(request.Email);
@@ -30,7 +31,7 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.Login
 
             var token = _jwtProvider.GenerateToken(userId!, request.Email, roles);
 
-            return new ApiResponse<LoginResponseDto>(true, "Login correcto.",
+            return new ApiResponse<LoginResponseDto>(true, Messages.LoginSuccess,
                 new LoginResponseDto
                 {
                     Token = token

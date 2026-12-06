@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Persistence;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Pagination;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using CleanArchitectureUserApi.Application.DTOs;
@@ -19,9 +20,7 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Queries.GetPagedUs
             var (users, totalRecords) =
                 await _userRepository.GetPagedAsync(request.PageNumber, request.PageSize, request.Nombre, request.Email);
 
-            var userDtos = users
-                                .Select(user => user.ToDto())
-                                .ToList();
+            var userDtos = users.Select(user => user.ToDto()).ToList();
 
             var pagedResult = new PagedResult<UserDto>
             {
@@ -31,10 +30,7 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Queries.GetPagedUs
                 TotalRecords = totalRecords
             };
 
-            return new ApiResponse<PagedResult<UserDto>>(
-                true,
-                "Usuarios obtenidos correctamente",
-                pagedResult);
+            return new ApiResponse<PagedResult<UserDto>>(true, Messages.ResourcesFound, pagedResult);
         }
     }
 }

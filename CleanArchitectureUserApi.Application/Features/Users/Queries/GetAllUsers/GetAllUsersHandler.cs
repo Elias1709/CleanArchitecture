@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Persistence;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using CleanArchitectureUserApi.Application.DTOs;
 using CleanArchitectureUserApi.Application.Mappings;
@@ -17,14 +18,9 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Queries.GetAllUser
         {
             var users = await _userRepository.GetAllAsync();
 
-            var usersDto = users
-        .Select(user => user.ToDto())
-        .ToList();
+            var usersDto = users.Select(user => user.ToDto()).ToList();
 
-            return new ApiResponse<List<UserDto>>(
-                true,
-                "Usuarios obtenidos correctamente",
-                usersDto);
+            return new ApiResponse<List<UserDto>>(true, Messages.ResourcesFound, usersDto);
         }
     }
 }

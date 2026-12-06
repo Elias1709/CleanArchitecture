@@ -22,7 +22,7 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.Register
 
             if (!result.Succeeded)
             {
-                return new ApiResponse<Guid>(false, result.Error ?? "No fue posible registrar el usuario.", Guid.Empty);
+                return new ApiResponse<Guid>(false, result.Error ?? Messages.ResourceNoCreated, Guid.Empty);
             }
 
             var user = new User(
@@ -35,7 +35,7 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.Register
 
             await _userRepository.AddAsync(user);
 
-            return new ApiResponse<Guid>(true, "Usuario registrado correctamente.", user.Id);
+            return new ApiResponse<Guid>(true, Messages.ResourceCreated, user.Id);
         }
     }
 }

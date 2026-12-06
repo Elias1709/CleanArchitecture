@@ -6,9 +6,7 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Commands.DeleteUse
     {
         public DeleteUserValidator()
         {
-            RuleFor(x => x.Id)
-                .NotEmpty()
-                .WithMessage("El Id es obligatorio.");
+            RuleFor(x => x.Id).NotEmpty().WithMessage("El Id es obligatorio.");
         }
     }
 }

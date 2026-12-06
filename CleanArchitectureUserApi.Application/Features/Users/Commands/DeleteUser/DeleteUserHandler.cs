@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Persistence;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
 
@@ -14,23 +15,16 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Commands.DeleteUse
 
         public async Task<ApiResponse<bool>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
         {
-            var user = await _userRepository
-                .GetByIdAsync(request.Id);
+            var user = await _userRepository.GetByIdAsync(request.Id);
 
             if (user is null)
             {
-                return new ApiResponse<bool>(
-                    false,
-                    "Usuario no encontrado",
-                    false);
+                return new ApiResponse<bool>(false, Messages.ResourceNotFound, false);
             }
 
             await _userRepository.DeleteAsync(user);
 
-            return new ApiResponse<bool>(
-                true,
-                "Usuario eliminado correctamente",
-                true);
+            return new ApiResponse<bool>(true, Messages.ResourceDeleted, true);
         }
     }
 }

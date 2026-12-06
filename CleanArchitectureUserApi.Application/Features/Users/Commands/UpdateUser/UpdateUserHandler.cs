@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Persistence;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
 
@@ -17,10 +18,7 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Commands.UpdateUse
 
             if (user is null)
             {
-                return new ApiResponse<bool>(
-                    false,
-                    "Usuario no encontrado",
-                    false);
+                return new ApiResponse<bool>(false, Messages.ResourceNotFound, false);
             }
 
             user.Update(
@@ -32,10 +30,7 @@ namespace CleanArchitectureUserApi.Application.Features.Users.Commands.UpdateUse
 
             await _userRepository.UpdateAsync(user);
 
-            return new ApiResponse<bool>(
-                true,
-                "Usuario actualizado correctamente",
-                true);
+            return new ApiResponse<bool>(true, Messages.ResourceUpdated, true);
         }
     }
 }

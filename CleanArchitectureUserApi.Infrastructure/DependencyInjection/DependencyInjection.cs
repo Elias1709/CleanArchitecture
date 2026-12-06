@@ -10,6 +10,8 @@ using CleanArchitectureUserApi.Application.Abstractions.Identity;
 using CleanArchitectureUserApi.Application.Abstractions.Security;
 using CleanArchitectureUserApi.Infrastructure.Security;
 using Microsoft.Extensions.Options;
+using CleanArchitectureUserApi.Application.Abstractions.Files;
+using CleanArchitectureUserApi.Infrastructure.Files;
 
 namespace CleanArchitectureUserApi.Infrastructure.DependencyInjection
 {
@@ -29,6 +31,8 @@ namespace CleanArchitectureUserApi.Infrastructure.DependencyInjection
 
             services.AddScoped<IJwtProvider, JwtProvider>();
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IFileStorageService, FileStorageService>();
             services.AddScoped<IIdentityService, IdentityService>();
 
             return services;

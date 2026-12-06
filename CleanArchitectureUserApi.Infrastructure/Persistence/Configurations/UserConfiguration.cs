@@ -12,31 +12,19 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Configurations
 
             builder.HasKey(x => x.Id);
             
-            builder.Property(x => x.IdentityUserId)
-                .IsRequired();
+            builder.Property(x => x.IdentityUserId).IsRequired();
 
-            builder.Property(x => x.Nombres)
-                .IsRequired()
-                .HasMaxLength(100);
+            builder.Property(x => x.Nombres).IsRequired().HasMaxLength(100);
 
-            builder.Property(x => x.Apellidos)
-                .IsRequired()
-                .HasMaxLength(100);
+            builder.Property(x => x.Apellidos).IsRequired().HasMaxLength(100);
 
-            builder.Property(x => x.Telefono)
-                .IsRequired()
-                .HasMaxLength(20);
+            builder.Property(x => x.Telefono).IsRequired().HasMaxLength(20);
 
-            builder.Property(x => x.Email)
-                .IsRequired()
-                .HasMaxLength(150);
+            builder.Property(x => x.Email).IsRequired().HasMaxLength(150);
 
-            builder.Property(x => x.Direccion)
-                .IsRequired()
-                .HasMaxLength(200);
+            builder.Property(x => x.Direccion).IsRequired().HasMaxLength(200);
 
-            builder.Property(x => x.CreatedAt)
-                .IsRequired();
+            builder.Property(x => x.CreatedAt).IsRequired();
 
             builder.Property(x => x.UpdatedAt);
         }

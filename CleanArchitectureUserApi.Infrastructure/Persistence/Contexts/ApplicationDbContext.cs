@@ -11,6 +11,7 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Contexts
         {
         }
         public DbSet<User> Users => Set<User>();
+        public DbSet<Product> Products { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

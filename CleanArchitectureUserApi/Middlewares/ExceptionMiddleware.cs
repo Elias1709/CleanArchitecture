@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using CleanArchitectureUserApi.Application.Common.Constants;
+using CleanArchitectureUserApi.Application.Common.Responses;
+using FluentValidation;
 using System.Text.Json;
 
 namespace CleanArchitectureUserApi.Middlewares
@@ -35,11 +37,9 @@ namespace CleanArchitectureUserApi.Middlewares
                         .Select(x => x.ErrorMessage)
                         .ToList();
 
-                    await context.Response.WriteAsync(
-                        JsonSerializer.Serialize(new
-                        {
-                            Errors = errors
-                        }));
+                    var response = new ApiResponse<List<string>>(false, Messages.ValidationError, errors);
+
+                    await context.Response.WriteAsync(JsonSerializer.Serialize(response));
                     break;
 
                 default:
@@ -49,7 +49,7 @@ namespace CleanArchitectureUserApi.Middlewares
                     await context.Response.WriteAsync(
                         JsonSerializer.Serialize(new
                         {
-                            Error = "Ha ocurrido un error interno."
+                            Error = Messages.InternalServerError
                             //Error = exception.Message,
                             //Detail = exception.InnerException?.Message
                         }));

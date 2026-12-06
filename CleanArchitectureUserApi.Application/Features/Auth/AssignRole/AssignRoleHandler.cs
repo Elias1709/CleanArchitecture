@@ -1,4 +1,5 @@
 ﻿using CleanArchitectureUserApi.Application.Abstractions.Identity;
+using CleanArchitectureUserApi.Application.Common.Constants;
 using CleanArchitectureUserApi.Application.Common.Responses;
 using MediatR;
 
@@ -17,10 +18,10 @@ namespace CleanArchitectureUserApi.Application.Features.Auth.AssignRole
 
             if (!assigned)
             {
-                return new ApiResponse<bool>(false, "No fue posible asignar el rol.", false);
+                return new ApiResponse<bool>(false, Messages.RoleNoAssigned, false);
             }
 
-            return new ApiResponse<bool>(true, "Rol asignado correctamente.", true);
+            return new ApiResponse<bool>(true, Messages.RoleAssigned, true);
         }
     }
 }

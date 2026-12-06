@@ -9,6 +9,8 @@ using CleanArchitectureUserApi.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using System.Text.Json;
 using CleanArchitectureUserApi.Application.Common.Responses;
+using Microsoft.Extensions.FileProviders;
+using CleanArchitectureUserApi.Application.Common.Constants;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -93,7 +95,7 @@ builder.Services
 
                 context.Response.ContentType = "application/json";
 
-                var response = new ApiResponse<object>(false, "No se proporcionó un token válido.", null);
+                var response = new ApiResponse<object>(false, Messages.Unauthorized, null);
 
                 await context.Response.WriteAsync(JsonSerializer.Serialize(response));
             },
@@ -104,7 +106,7 @@ builder.Services
 
                 context.Response.ContentType = "application/json";
 
-                var response = new ApiResponse<object>(false, "No tiene permisos para acceder a este recurso.", null);
+                var response = new ApiResponse<object>(false, Messages.Forbidden, null);
 
                 await context.Response.WriteAsync(JsonSerializer.Serialize(response));
             }
@@ -122,6 +124,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();
+
+app.UseStaticFiles(
+    new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "imagenes")),
+        RequestPath = "/imagenes"
+    });
+
+app.UseStaticFiles(
+    new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "assets")),
+        RequestPath = "/assets"
+    });
+
 app.UseAuthentication();
 app.UseAuthorization();
 
