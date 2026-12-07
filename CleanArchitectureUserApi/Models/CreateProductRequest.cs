@@ -13,5 +13,6 @@ namespace CleanArchitectureUserApi.Models
         public IFormFile? Image1 { get; set; }
         public IFormFile? Image2 { get; set; }
         public IFormFile? Image3 { get; set; }
+        public Guid CategoryId { get; set; }
     }
 }

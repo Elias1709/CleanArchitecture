@@ -15,5 +15,6 @@ namespace CleanArchitectureUserApi.Application.Features.Products.Commands.Update
         public string? ImageUrl1 { get; set; }
         public string? ImageUrl2 { get; set; }
         public string? ImageUrl3 { get; set; }
+        public Guid CategoryId { get; set; }
     }
 }

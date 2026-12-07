@@ -98,7 +98,7 @@ namespace CleanArchitectureUserApi.Controllers
                 Model = request.Model,
                 Price = request.Price,
                 Stock = request.Stock,
-
+                CategoryId = request.CategoryId,
                 ImageUrl1 = imageUrl1,
                 ImageUrl2 = imageUrl2,
                 ImageUrl3 = imageUrl3
@@ -162,6 +162,7 @@ namespace CleanArchitectureUserApi.Controllers
                 Model = request.Model,
                 Price = request.Price,
                 Stock = request.Stock,
+                CategoryId = request.CategoryId,
                 ImageUrl1 = imageUrl1,
                 ImageUrl2 = imageUrl2,
                 ImageUrl3 = imageUrl3

@@ -18,8 +18,8 @@ namespace CleanArchitectureUserApi.Domain.Entities
         public string? ImageUrl1 { get; private set; }
         public string? ImageUrl2 { get; private set; }
         public string? ImageUrl3 { get; private set; }
-        //public Guid CategoryId { get; private set; }
-        //public Category Category { get; private set; }
+        public Guid CategoryId { get; private set; }        
+        public Category Category { get; private set; }
         private Product()
         {
         }
@@ -31,6 +31,7 @@ namespace CleanArchitectureUserApi.Domain.Entities
             string model,
             decimal price,
             int stock,
+            Guid categoryId,
             string? imageUrl1,
             string? imageUrl2,
             string? imageUrl3)
@@ -43,6 +44,7 @@ namespace CleanArchitectureUserApi.Domain.Entities
             Model = model;
             Price = price;
             Stock = stock;
+            CategoryId = categoryId;
             ImageUrl1 = imageUrl1;
             ImageUrl2 = imageUrl2;
             ImageUrl3 = imageUrl3;
@@ -56,6 +58,7 @@ namespace CleanArchitectureUserApi.Domain.Entities
             string model,
             decimal price,
             int stock,
+            Guid categoryId,
             string? imageUrl1,
             string? imageUrl2,
             string? imageUrl3)
@@ -66,6 +69,7 @@ namespace CleanArchitectureUserApi.Domain.Entities
             Model = model;
             Price = price;
             Stock = stock;
+            CategoryId = categoryId;
             ImageUrl1 = imageUrl1;
             ImageUrl2 = imageUrl2;
             ImageUrl3 = imageUrl3;

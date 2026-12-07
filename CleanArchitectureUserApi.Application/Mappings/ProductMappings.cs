@@ -23,6 +23,8 @@ namespace CleanArchitectureUserApi.Application.Mappings
                 ImageUrl1 = product.ImageUrl1,
                 ImageUrl2 = product.ImageUrl2,
                 ImageUrl3 = product.ImageUrl3,
+                CategoryId = product.CategoryId,
+                CategoryName = product.Category.Name ?? string.Empty,
 
                 CreatedAt = product.CreatedAt,
                 UpdatedAt = product.UpdatedAt

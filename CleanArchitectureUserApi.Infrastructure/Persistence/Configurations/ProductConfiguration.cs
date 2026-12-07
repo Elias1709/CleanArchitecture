@@ -24,6 +24,10 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Configurations
 
             builder.Property(x => x.Stock).IsRequired();
 
+            builder.HasOne(x => x.Category).WithMany().HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict); 
+
+            builder.Property(x => x.CategoryId).IsRequired();
+
             builder.Property(x => x.ImageUrl1).HasMaxLength(250);
 
             builder.Property(x => x.ImageUrl2).HasMaxLength(250);

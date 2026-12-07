@@ -30,6 +30,7 @@ namespace CleanArchitectureUserApi.Application.Features.Products.Commands.Update
                 request.Model,
                 request.Price,
                 request.Stock,
+                request.CategoryId,
                 request.ImageUrl1,
                 request.ImageUrl2,
                 request.ImageUrl3);

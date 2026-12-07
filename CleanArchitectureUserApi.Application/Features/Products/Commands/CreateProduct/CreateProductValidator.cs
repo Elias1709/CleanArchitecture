@@ -17,6 +17,8 @@ namespace CleanArchitectureUserApi.Application.Features.Products.Commands.Create
             RuleFor(x => x.Price).GreaterThan(0);
 
             RuleFor(x => x.Stock).GreaterThanOrEqualTo(0);
+
+            RuleFor(x => x.CategoryId).NotEmpty();
         }
     }
 }

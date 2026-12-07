@@ -16,12 +16,15 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Repositories
 
         public async Task<Product?> GetByIdAsync(Guid id)
         {
-            return await _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+            return await _context.Products.Include(x => x.Category).FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<List<Product>> GetAllAsync()
         {
-            return await _context.Products.OrderBy(x => x.Name).ToListAsync();
+            return await _context.Products
+                .Include(x => x.Category)
+                .OrderBy(x => x.Name)
+                .ToListAsync();
         }
 
         public async Task AddAsync(Product product)
@@ -42,10 +45,9 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<(List<Product> Products, int TotalRecords)>
-            GetPagedAsync(int pageNumber, int pageSize, string? name, string? brand)
+        public async Task<(List<Product> Products, int TotalRecords)>GetPagedAsync(int pageNumber, int pageSize, string? name, string? brand)
         {
-            IQueryable<Product> query = _context.Products;
+            IQueryable<Product> query = _context.Products.Include(x => x.Category);
 
             if (!string.IsNullOrWhiteSpace(name))
             {
@@ -64,6 +66,11 @@ namespace CleanArchitectureUserApi.Infrastructure.Persistence.Repositories
                                                            .ToListAsync();
 
             return (products, totalRecords);
+        }
+
+        public async Task<bool> ExistsByCategoryAsync(Guid categoryId)
+        {
+            return await _context.Products.AnyAsync(x => x.CategoryId == categoryId);
         }
     }
 }

@@ -15,6 +15,7 @@ namespace CleanArchitectureUserApi.Application.Features.Products.Commands.Create
         public string? ImageUrl1 { get; set; }
         public string? ImageUrl2 { get; set; }
         public string? ImageUrl3 { get; set; }
+        public Guid CategoryId { get; set; }
 
         //public IFormFile? Image1 { get; set; }
         //public IFormFile? Image2 { get; set; }

@@ -12,5 +12,7 @@ namespace CleanArchitectureUserApi.Application.Abstractions.Persistence
 
         Task<(List<Product> Products, int TotalRecords)>
             GetPagedAsync(int pageNumber, int pageSize, string? name, string? brand);
+
+        Task<bool> ExistsByCategoryAsync(Guid categoryId);
     }
 }

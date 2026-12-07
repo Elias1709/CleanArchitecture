@@ -45,5 +45,7 @@ namespace CleanArchitectureUserApi.Application.Common.Constants
         public const string OperationSuccessful = "Operación realizada correctamente.";
 
         public const string InternalServerError = "Ha ocurrido un error interno.";
+
+        public const string ResourceHasDependencies = "No es posible eliminar el registro porque tiene información asociada.";
     }
 }
